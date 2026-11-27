@@ -17,7 +17,7 @@ A small, fast Windows app that finds every monitor you have and gives each one a
 Needs Windows 10/11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-git clone https://github.com/<you>/BrightnessChanger.git
+git clone https://github.com/Baydn/BrightnessChanger.git
 cd BrightnessChanger
 .\install.ps1            # add -Desktop for a desktop shortcut too
 ```

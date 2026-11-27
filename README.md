@@ -12,17 +12,18 @@ A small, fast Windows app that finds every monitor you have and gives each one a
 - **Stays in sync:** picks up changes made with a monitor's own buttons when the window is focused, and re-detects when you plug in or remove a display
 - Windows 11 Mica design with rounded corners and a dark theme; mouse-wheel fine-tuning; only one copy runs at a time
 
-## Install
+## Download
 
-Needs Windows 10/11 and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+1. Download **BrightnessSetup.exe** from the [latest release](https://github.com/Baydn/BrightnessChanger/releases/latest).
+2. Run it and click **Install**. Brightness opens when it's done.
 
-```powershell
-git clone https://github.com/Baydn/BrightnessChanger.git
-cd BrightnessChanger
-.\install.ps1            # add -Desktop for a desktop shortcut too
-```
+It installs for your account only (no admin rights needed) and adds **Brightness** to the Start menu. To pin it, right-click it in Start and choose **Pin to taskbar**. To update, run a newer setup; your pin keeps working. To remove it, use **Settings → Apps → Installed apps → Brightness → Uninstall**.
 
-This installs to `%LOCALAPPDATA%\Programs\Brightness` and adds **Brightness** to the Start menu. To pin it, open Start, search *Brightness*, right-click it and choose **Pin to taskbar**. Run `install.ps1` again to update; the pin keeps working.
+Nothing else needs installing; .NET is bundled in. Windows 10 or 11, 64-bit.
+
+> The app isn't code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Click **More info → Run anyway**.
+
+For scripted installs: `BrightnessSetup.exe --silent`, and to uninstall `Brightness.exe --uninstall --silent`.
 
 ## Usage
 
@@ -36,10 +37,20 @@ This installs to `%LOCALAPPDATA%\Programs\Brightness` and adds **Brightness** to
 - Some picture modes lock brightness (energy saving, HDR, dynamic contrast, "eco" or reader modes). Switch to a standard or user mode.
 - Some cables, docks and KVM switches don't pass DDC/CI through. Try a direct DisplayPort/HDMI connection.
 
-## Build
+## Build from source
+
+Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-dotnet build -c Release
+git clone https://github.com/Baydn/BrightnessChanger.git
+cd BrightnessChanger
+.\install.ps1     # build and install for your account (add -Desktop for a desktop shortcut)
+```
+
+To build the setup exe:
+
+```powershell
+dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:AssemblyName=BrightnessSetup -o dist
 ```
 
 `tools/make-icon.ps1` regenerates `Assets/app.ico`.

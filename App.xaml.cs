@@ -15,6 +15,28 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        bool silent = e.Args.Any(a => a.Equals("--silent", StringComparison.OrdinalIgnoreCase));
+
+        if (e.Args.Any(a => a.Equals("--uninstall", StringComparison.OrdinalIgnoreCase)))
+        {
+            Installer.RunUninstall(silent);
+            Shutdown();
+            return;
+        }
+
+        if (Installer.IsSetupExe)
+        {
+            if (silent)
+            {
+                try { Installer.Install(Installer.HasDesktopShortcut); Shutdown(0); }
+                catch { Shutdown(1); }
+                return;
+            }
+            base.OnStartup(e);
+            new SetupWindow().Show();
+            return;
+        }
+
         _mutex = new Mutex(true, MutexName, out bool isFirst);
         if (!isFirst)
         {

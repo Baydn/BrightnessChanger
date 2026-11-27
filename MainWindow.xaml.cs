@@ -38,23 +38,7 @@ public partial class MainWindow : Window
 
     private void OnSourceInitialized(object? sender, EventArgs e)
     {
-        var hwnd = new WindowInteropHelper(this).Handle;
-        int on = 1, round = 2;
-        Native.DwmSetWindowAttribute(hwnd, Native.DWMWA_USE_IMMERSIVE_DARK_MODE, ref on, sizeof(int));
-        Native.DwmSetWindowAttribute(hwnd, Native.DWMWA_WINDOW_CORNER_PREFERENCE, ref round, sizeof(int));
-
-        var source = HwndSource.FromHwnd(hwnd);
-        // Windows 11 22H2+: Mica backdrop. Older systems keep the solid background.
-        if (Environment.OSVersion.Version.Build >= 22621)
-        {
-            int mica = 2; // DWMSBT_MAINWINDOW
-            if (Native.DwmSetWindowAttribute(hwnd, Native.DWMWA_SYSTEMBACKDROP_TYPE, ref mica, sizeof(int)) == 0)
-            {
-                Background = Brushes.Transparent;
-                source.CompositionTarget.BackgroundColor = Colors.Transparent;
-            }
-        }
-        source.AddHook(WndProc);
+        WindowStyling.Apply(this).AddHook(WndProc);
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)

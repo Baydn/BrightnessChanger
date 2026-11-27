@@ -17,7 +17,7 @@
 
   <ItemGroup>
     <Resource Include="Assets\app.ico" />
-    <None Remove="Assets\app.png" />
+    <Resource Include="Assets\app.png" />
   </ItemGroup>
 
   <ItemGroup>

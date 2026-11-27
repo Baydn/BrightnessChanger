@@ -24,6 +24,12 @@ cd BrightnessChanger
 
 This installs to `%LOCALAPPDATA%\Programs\Brightness` and adds **Brightness** to the Start menu. To pin it, open Start, search *Brightness*, right-click it and choose **Pin to taskbar**. Run `install.ps1` again to update; the pin keeps working.
 
+## Usage
+
+- Drag a slider, or scroll over it to change brightness in 2% steps.
+- Click a monitor's icon to show its number on that screen.
+- Use ↻ in the title bar to search for displays again.
+
 ## If a monitor doesn't respond
 
 - Turn on **DDC/CI** in the monitor's on-screen menu.

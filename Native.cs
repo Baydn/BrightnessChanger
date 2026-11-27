@@ -163,4 +163,6 @@ internal static class Native
     public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
     public const int WM_DISPLAYCHANGE = 0x007E;
+    public const int WM_DEVICECHANGE = 0x0219;
+    public const int DBT_DEVNODES_CHANGED = 0x0007;
 }

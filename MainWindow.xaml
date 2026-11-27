@@ -130,10 +130,10 @@
                                 <Setter TargetName="Dot" Property="Width" Value="12" />
                                 <Setter TargetName="Dot" Property="Height" Value="12" />
                             </Trigger>
-                            <Trigger Property="IsDragging" Value="True">
+                            <DataTrigger Binding="{Binding IsMouseCaptured, RelativeSource={RelativeSource AncestorType=Slider}}" Value="True">
                                 <Setter TargetName="Dot" Property="Width" Value="8" />
                                 <Setter TargetName="Dot" Property="Height" Value="8" />
-                            </Trigger>
+                            </DataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -147,9 +147,11 @@
             <Setter Property="LargeChange" Value="10" />
             <Setter Property="TickFrequency" Value="1" />
             <Setter Property="IsSnapToTickEnabled" Value="True" />
-            <Setter Property="IsMoveToPointEnabled" Value="True" />
             <Setter Property="FocusVisualStyle" Value="{x:Null}" />
             <EventSetter Event="PreviewMouseWheel" Handler="Slider_PreviewMouseWheel" />
+            <EventSetter Event="PreviewMouseLeftButtonDown" Handler="Slider_PreviewMouseLeftButtonDown" />
+            <EventSetter Event="PreviewMouseMove" Handler="Slider_PreviewMouseMove" />
+            <EventSetter Event="PreviewMouseLeftButtonUp" Handler="Slider_PreviewMouseLeftButtonUp" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Slider">
@@ -344,12 +346,7 @@
                 <ItemsControl x:Name="MonitorList" Focusable="False" />
 
                 <TextBlock x:Name="EmptyText" Visibility="Collapsed" Margin="0,30,0,40" HorizontalAlignment="Center"
-                           Foreground="{StaticResource SecondaryText}" Text="No displays found." />
-
-                <TextBlock x:Name="HintText" Visibility="Collapsed" Margin="4,0,4,6" FontSize="11.5"
-                           Foreground="#66FFFFFF" HorizontalAlignment="Center"
-                           Text="Tip: scroll over a slider to fine-tune" />
-            </StackPanel>
+                           Foreground="{StaticResource SecondaryText}" Text="No displays found." />            </StackPanel>
         </ScrollViewer>
     </Grid>
 </Window>

@@ -105,6 +105,26 @@ internal static class MonitorService
         return result;
     }
 
+    /// <summary>
+    /// Cheap fingerprint of the current display setup (which monitors, where, how big).
+    /// Used to skip re-detection when a device event didn't actually change the displays.
+    /// </summary>
+    public static string GetSignature()
+    {
+        var sb = new System.Text.StringBuilder();
+        EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, (IntPtr h, IntPtr _, ref RECT _, IntPtr _) =>
+        {
+            var mi = new MONITORINFOEX { cbSize = System.Runtime.InteropServices.Marshal.SizeOf<MONITORINFOEX>() };
+            if (GetMonitorInfo(h, ref mi))
+                sb.Append(mi.szDevice).Append(':').Append(mi.rcMonitor.Left).Append(',').Append(mi.rcMonitor.Top).Append(',')
+                  .Append(mi.rcMonitor.Right).Append(',').Append(mi.rcMonitor.Bottom).Append(',').Append(mi.dwFlags).Append(';');
+            return true;
+        }, IntPtr.Zero);
+        foreach (var (gdi, target) in GetDisplayTargets().OrderBy(kv => kv.Key, StringComparer.Ordinal))
+            sb.Append(gdi).Append('=').Append(target.Name).Append(';');
+        return sb.ToString();
+    }
+
     /// <summary>Maps GDI device names (\\.\DISPLAY1) to EDID friendly names and connection type.</summary>
     private static Dictionary<string, (string? Name, bool IsInternal)> GetDisplayTargets()
     {
